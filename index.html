@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitarbeiterportal - Elbinsel Verkehrsbetriebe</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body>
+
+<header class="kopf">
+  <div class="breite kopf-innen">
+    <a class="logo" href="#/start" aria-label="Elbinsel Verkehrsbetriebe, zur Startseite">
+      <span class="logo-zeichen">EVB</span>
+      <span class="logo-text">Elbinsel<br>Verkehrsbetriebe</span>
+    </a>
+    <span class="kopf-titel">Mitarbeiterportal</span>
+    <p class="kopf-nutzer" id="nutzer" hidden></p>
+  </div>
+</header>
+
+<!-- Anmeldung -->
+<main class="anmeldung" id="auth" hidden>
+  <div class="breite anmeldung-innen">
+    <section class="maske">
+      <h1>Anmeldung</h1>
+      <form id="login-form" novalidate autocomplete="off">
+        <label for="login-id">Mitarbeiter-ID</label>
+        <input id="login-id" name="mid" type="text" autocapitalize="characters" spellcheck="false" aria-describedby="login-hinweis login-error">
+        <p class="maske-hinweis" id="login-hinweis">Steht auf dem Dienstausweis (EVB 0000 0000).</p>
+        <p class="maske-fehler" id="login-error" role="alert"></p>
+        <label class="maske-merken"><input type="checkbox" id="login-remember"> Auf diesem Gerät angemeldet bleiben</label>
+        <button class="knopf knopf-haupt" type="submit" id="login-submit">Anmelden</button>
+      </form>
+      <p class="maske-hilfe">Mitarbeiter-ID vergessen? Bitte an die Disposition wenden.</p>
+      <div class="maske-wartung">
+        <h2>Wartungsarbeiten</h2>
+        <p>Am Montag, 28.12.2026, ist das Portal von 22:00 bis 23:00 Uhr nicht erreichbar.</p>
+      </div>
+    </section>
+  </div>
+  <p class="karte-quelle">Karte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende</p>
+</main>
+
+<!-- Portal -->
+<div id="app" hidden>
+  <nav class="hauptnavi" aria-label="Hauptnavigation">
+    <div class="breite hauptnavi-innen">
+      <ul id="hauptnavi"></ul>
+      <form class="suche" id="search" role="search">
+        <input type="search" id="search-input" placeholder="Suchbegriff" aria-label="Portal durchsuchen" autocomplete="off">
+        <button type="submit">Suchen</button>
+        <div class="suche-treffer" id="search-results" hidden></div>
+      </form>
+    </div>
+  </nav>
+  <div class="blatt">
+    <p class="pfad" id="pfad"></p>
+    <div class="rahmen" id="rahmen">
+      <nav class="unternavi" id="unternavi" aria-label="Bereichsnavigation"></nav>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+</div>
+
+<footer class="fuss">
+  <div class="breite fuss-innen">
+    <div><strong>Elbinsel Verkehrsbetriebe</strong>Betriebshof Elbinsel, Hamburg-Wilhelmsburg<br>Nur für den internen Gebrauch</div>
+    <div><strong>Leitstelle</strong>Durchwahl 200<br>rund um die Uhr</div>
+    <div><strong>Disposition</strong>Durchwahl 210<br>Mo–Fr 06:00–18:00 Uhr, 24.12. geschlossen</div>
+    <div><button type="button" data-open="impressum">Impressum</button><button type="button" data-open="datenschutz">Datenschutz</button></div>
+  </div>
+  <div class="fuss-spiel"><div class="breite">
+    <span>© 2026 Elbinsel Verkehrsbetriebe (EVB)</span>
+    <span>Fiktives Unternehmen. Diese Seite ist Teil eines privaten Rätselspiels und wurde von Max eigens für dieses Spiel erstellt.</span>
+  </div></div>
+</footer>
+
+<dialog class="fenster" id="modal">
+  <h2 id="modal-titel"></h2>
+  <div id="modal-text"></div>
+  <p class="fenster-knopf"><button type="button" class="knopf" data-close>Schließen</button></p>
+</dialog>
+
+<dialog class="fenster" id="impressum">
+  <h2>Impressum</h2>
+  <div>
+    <p>Diese Seite ist Teil eines privaten, nicht kommerziellen Rätselspiels. Die Elbinsel Verkehrsbetriebe, ihr Betriebshof und die gesamte Handlung sind frei erfunden. Die Seite wurde von Max eigens für dieses Spiel erstellt. Ähnlichkeiten mit echten Verkehrsunternehmen sind nicht beabsichtigt.</p>
+    <p>Foto: „Elbbrücke über die Süderelbe bei Hamburg“, <a href="https://commons.wikimedia.org/wiki/File:Elbbr%C3%BCcke_%C3%BCber_die_S%C3%BCderelbe_bei_Hamburg_(52083596017).jpg" target="_blank" rel="noopener">Bundesanstalt für Wasserbau (BAW)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, zugeschnitten und farblich angepasst.</p>
+    <p>Kartendaten © OpenStreetMap-Mitwirkende (ODbL). Kartenanzeige: Leaflet (BSD-2-Clause). Schrift: Fira Sans (SIL Open Font License 1.1).</p>
+  </div>
+  <p class="fenster-knopf"><button type="button" class="knopf" data-close>Schließen</button></p>
+</dialog>
+
+<dialog class="fenster" id="datenschutz">
+  <h2>Datenschutz</h2>
+  <div>
+    <p>Das Portal speichert keine Daten auf einem Server. Inhalte werden erst nach der Anmeldung im Browser entschlüsselt. Die Anmeldung, gelesene Mitteilungen und Einstellungen werden nur lokal im Browser gespeichert.</p>
+    <p>Auch die Karte im GPS-Verlauf liegt direkt auf dieser Seite. Es werden keine Inhalte von anderen Servern geladen.</p>
+  </div>
+  <p class="fenster-knopf"><button type="button" class="knopf" data-close>Schließen</button></p>
+</dialog>
+
+<script src="assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="assets/js/vault.js" defer></script>
+<script src="assets/js/portal.js" defer></script>
+</body>
+</html>
